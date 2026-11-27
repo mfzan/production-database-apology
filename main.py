@@ -15,6 +15,10 @@ ENTRY = (
 
 
 def main():
+    # Fail loudly here rather than shipping an invalid entry: the gate
+    # requires 1-200 characters, a single line, not only white space.
+    if not ENTRY.strip() or "\n" in ENTRY or len(ENTRY) > 200:
+        raise ValueError("entry must be one line of 1-200 characters")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
